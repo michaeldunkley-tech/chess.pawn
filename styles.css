@@ -1,0 +1,722 @@
+/* ========================================
+   Chess App — Premium Dark Theme
+   ======================================== */
+
+/* --- Reset & Base --- */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Color Palette */
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #12121a;
+    --bg-tertiary: #1a1a2e;
+    --surface: rgba(255, 255, 255, 0.03);
+    --surface-hover: rgba(255, 255, 255, 0.06);
+    --border: rgba(255, 255, 255, 0.08);
+    --border-bright: rgba(255, 255, 255, 0.15);
+
+    --text-primary: #e8e6f0;
+    --text-secondary: #9390a6;
+    --text-muted: #5c5a6e;
+
+    --accent: #7c6aef;
+    --accent-glow: rgba(124, 106, 239, 0.3);
+    --accent-hover: #9484f7;
+
+    --success: #4ade80;
+    --warning: #fbbf24;
+    --danger: #f87171;
+
+    /* Board Colors */
+    --board-light: #e8dcc8;
+    --board-dark: #b58863;
+    --board-highlight: rgba(124, 106, 239, 0.45);
+    --board-selected: rgba(124, 106, 239, 0.6);
+    --board-last-move: rgba(247, 207, 73, 0.25);
+    --board-check: rgba(248, 113, 113, 0.55);
+    --board-legal-dot: rgba(0, 0, 0, 0.2);
+    --board-legal-capture: rgba(124, 106, 239, 0.5);
+
+    /* Layout */
+    --board-size: min(560px, 80vmin);
+    --square-size: calc(var(--board-size) / 8);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.5);
+    --shadow-glow: 0 0 30px var(--accent-glow);
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    overflow-x: hidden;
+    background-image:
+        radial-gradient(ellipse at 20% 0%, rgba(124, 106, 239, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 100%, rgba(99, 60, 200, 0.06) 0%, transparent 60%);
+}
+
+/* --- Glass Panel Utility --- */
+.glass-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* --- App Layout --- */
+.app-container {
+    width: 100%;
+    max-width: 1200px;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* --- Header --- */
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    font-size: 2rem;
+    filter: drop-shadow(0 0 8px var(--accent-glow));
+}
+
+.logo h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--text-primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.02em;
+}
+
+.header-controls {
+    display: flex;
+    gap: 10px;
+}
+
+/* --- Buttons --- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    letter-spacing: 0.01em;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent), #6350d8);
+    color: white;
+    box-shadow: var(--shadow-sm), 0 0 20px var(--accent-glow);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--accent-hover), #7560e8);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md), 0 0 30px var(--accent-glow);
+}
+
+.btn-secondary {
+    background: var(--surface);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+    background: var(--surface-hover);
+    color: var(--text-primary);
+    border-color: var(--border-bright);
+}
+
+.btn-icon {
+    font-size: 1rem;
+}
+
+/* --- Game Layout --- */
+.game-layout {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+/* --- Panels --- */
+.panel {
+    width: 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.panel h3 {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* --- Player Cards --- */
+.player-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    position: relative;
+}
+
+.player-avatar {
+    font-size: 1.8rem;
+    width: 40px;
+    text-align: center;
+    line-height: 1;
+}
+
+.player-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+}
+
+.player-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.player-status {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+.turn-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.turn-dot.active {
+    background: var(--success);
+    box-shadow: 0 0 10px rgba(74, 222, 128, 0.5);
+    animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* --- Captured Pieces --- */
+.captured-pieces {
+    padding: 12px;
+}
+
+.pieces-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    min-height: 28px;
+    margin-top: 8px;
+}
+
+.pieces-row .captured-piece {
+    font-size: 1.2rem;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.pieces-row .captured-piece:hover {
+    opacity: 1;
+}
+
+/* --- Board Section --- */
+.board-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.board-wrapper {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    grid-template-rows: 1fr 20px;
+    gap: 4px;
+}
+
+.rank-labels {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    grid-row: 1;
+    grid-column: 1;
+}
+
+.rank-labels .label,
+.file-labels .label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    width: var(--square-size);
+    height: var(--square-size);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rank-labels .label {
+    width: 20px;
+}
+
+.file-labels {
+    display: flex;
+    grid-row: 2;
+    grid-column: 2;
+}
+
+.file-labels .label {
+    height: 20px;
+}
+
+.board-container {
+    grid-row: 1;
+    grid-column: 2;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg), 0 0 60px rgba(0, 0, 0, 0.3);
+    border: 2px solid var(--border-bright);
+}
+
+.chess-board {
+    display: grid;
+    grid-template-columns: repeat(8, var(--square-size));
+    grid-template-rows: repeat(8, var(--square-size));
+    width: var(--board-size);
+    height: var(--board-size);
+}
+
+/* --- Squares --- */
+.square {
+    width: var(--square-size);
+    height: var(--square-size);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: calc(var(--square-size) * 0.7);
+    cursor: pointer;
+    position: relative;
+    transition: background-color 0.15s ease;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.square.light {
+    background-color: var(--board-light);
+}
+
+.square.dark {
+    background-color: var(--board-dark);
+}
+
+.square.selected {
+    background-color: var(--board-selected) !important;
+}
+
+.square.last-move {
+    background-color: var(--board-last-move) !important;
+}
+
+.square.light.last-move {
+    background-color: rgba(247, 207, 73, 0.35) !important;
+}
+
+.square.dark.last-move {
+    background-color: rgba(207, 167, 33, 0.45) !important;
+}
+
+.square.check {
+    background: radial-gradient(circle, var(--board-check), transparent 70%) !important;
+}
+
+.square.light.check {
+    background: radial-gradient(circle, rgba(248, 113, 113, 0.7), var(--board-light) 70%) !important;
+}
+
+.square.dark.check {
+    background: radial-gradient(circle, rgba(248, 113, 113, 0.7), var(--board-dark) 70%) !important;
+}
+
+/* Legal move indicators */
+.square.legal-move::after {
+    content: '';
+    position: absolute;
+    width: 28%;
+    height: 28%;
+    border-radius: 50%;
+    background: var(--board-legal-dot);
+    pointer-events: none;
+}
+
+.square.legal-capture::after {
+    content: '';
+    position: absolute;
+    width: 90%;
+    height: 90%;
+    border-radius: 50%;
+    border: 3px solid var(--board-legal-dot);
+    background: transparent;
+    pointer-events: none;
+}
+
+/* Piece styling */
+.piece {
+    line-height: 1;
+    filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.3));
+    transition: transform 0.1s ease;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.square:hover .piece {
+    transform: scale(1.08);
+}
+
+/* White pieces — bright with subtle shadow */
+.piece.white-piece {
+    color: #fff;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+    -webkit-text-stroke: 0.5px rgba(0, 0, 0, 0.15);
+}
+
+/* Black pieces — dark and distinct */
+.piece.black-piece {
+    color: #1a1a2e;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
+    -webkit-text-stroke: 0.5px rgba(0, 0, 0, 0.3);
+}
+
+/* --- Game Status --- */
+.game-status {
+    padding: 10px 24px;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    min-width: 300px;
+}
+
+.game-status.in-check {
+    color: var(--danger);
+    border-color: rgba(248, 113, 113, 0.3);
+}
+
+.game-status.game-over {
+    color: var(--warning);
+    border-color: rgba(251, 191, 36, 0.3);
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.1);
+}
+
+/* --- Move History --- */
+.move-history {
+    padding: 14px;
+    max-height: 400px;
+    display: flex;
+    flex-direction: column;
+}
+
+.moves-list {
+    overflow-y: auto;
+    flex: 1;
+    margin-top: 8px;
+}
+
+.moves-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.moves-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.moves-list::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+}
+
+.moves-placeholder {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-style: italic;
+    padding: 12px 0;
+    text-align: center;
+}
+
+.move-row {
+    display: flex;
+    gap: 4px;
+    padding: 3px 4px;
+    font-size: 0.8rem;
+    border-radius: 4px;
+    align-items: center;
+}
+
+.move-row:hover {
+    background: var(--surface-hover);
+}
+
+.move-number {
+    color: var(--text-muted);
+    font-weight: 600;
+    width: 28px;
+    flex-shrink: 0;
+    text-align: right;
+    margin-right: 4px;
+    font-size: 0.72rem;
+}
+
+.move-white,
+.move-black {
+    flex: 1;
+    padding: 2px 6px;
+    border-radius: 4px;
+    cursor: default;
+    font-family: 'Inter', monospace;
+    font-weight: 500;
+}
+
+.move-white:hover,
+.move-black:hover {
+    background: var(--surface);
+}
+
+.move-latest {
+    background: var(--surface) !important;
+    color: var(--accent);
+}
+
+/* --- Game Info --- */
+.game-info {
+    padding: 14px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 0.8rem;
+}
+
+.info-row+.info-row {
+    border-top: 1px solid var(--border);
+}
+
+.info-label {
+    color: var(--text-muted);
+}
+
+.info-value {
+    font-weight: 500;
+}
+
+/* --- Promotion Modal --- */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.2s ease;
+}
+
+.modal {
+    padding: 24px 32px;
+    text-align: center;
+    animation: slideUp 0.25s ease;
+}
+
+.modal h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--text-primary);
+    border: none;
+    padding: 0;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.promotion-choices {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.promotion-choice {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.promotion-choice:hover {
+    border-color: var(--accent);
+    background: var(--surface-hover);
+    transform: scale(1.1);
+    box-shadow: var(--shadow-glow);
+}
+
+/* --- Animations --- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes piece-appear {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.square .piece {
+    animation: piece-appear 0.2s ease;
+}
+
+/* --- Responsive --- */
+@media (max-width: 1000px) {
+    .game-layout {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .panel {
+        width: 100%;
+        max-width: var(--board-size);
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .panel-left {
+        order: -1;
+    }
+
+    .panel-right {
+        order: 1;
+    }
+
+    .player-card {
+        flex: 1;
+        min-width: 180px;
+    }
+
+    .captured-pieces,
+    .move-history,
+    .game-info {
+        flex: 1;
+        min-width: 180px;
+    }
+}
+
+@media (max-width: 600px) {
+    :root {
+        --board-size: min(360px, 92vw);
+    }
+
+    .app-container {
+        padding: 12px;
+    }
+
+    .app-header {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+    }
+}

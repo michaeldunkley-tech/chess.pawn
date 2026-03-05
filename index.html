@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess — Play Against AI</title>
+    <meta name="description" content="A beautiful, fully-functional chess game. Play against an AI opponent with a premium dark-themed interface.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon">♚</span>
+                <h1>Chess</h1>
+            </div>
+            <div class="header-controls">
+                <button id="btn-new-game" class="btn btn-primary">
+                    <span class="btn-icon">⟳</span> New Game
+                </button>
+                <button id="btn-flip-board" class="btn btn-secondary">
+                    <span class="btn-icon">⇅</span> Flip Board
+                </button>
+            </div>
+        </header>
+
+        <main class="game-layout">
+            <!-- Left Panel: Captured Pieces & Player Info -->
+            <aside class="panel panel-left">
+                <div class="player-card" id="player-black">
+                    <div class="player-avatar">♚</div>
+                    <div class="player-info">
+                        <span class="player-name">AI (Black)</span>
+                        <span class="player-status" id="status-black"></span>
+                    </div>
+                    <div class="turn-dot" id="dot-black"></div>
+                </div>
+                <div class="captured-pieces glass-panel" id="captured-by-white">
+                    <h3>Captured by White</h3>
+                    <div class="pieces-row" id="white-captures"></div>
+                </div>
+                <div class="captured-pieces glass-panel" id="captured-by-black">
+                    <h3>Captured by Black</h3>
+                    <div class="pieces-row" id="black-captures"></div>
+                </div>
+                <div class="player-card" id="player-white">
+                    <div class="player-avatar">♔</div>
+                    <div class="player-info">
+                        <span class="player-name">You (White)</span>
+                        <span class="player-status" id="status-white"></span>
+                    </div>
+                    <div class="turn-dot active" id="dot-white"></div>
+                </div>
+            </aside>
+
+            <!-- Center: Chess Board -->
+            <section class="board-section">
+                <div class="board-wrapper">
+                    <div class="rank-labels" id="rank-labels"></div>
+                    <div class="board-container">
+                        <div class="chess-board" id="chess-board"></div>
+                    </div>
+                    <div class="file-labels" id="file-labels"></div>
+                </div>
+                <div class="game-status glass-panel" id="game-status">
+                    <span id="status-text">Your turn — White to move</span>
+                </div>
+            </section>
+
+            <!-- Right Panel: Move History -->
+            <aside class="panel panel-right">
+                <div class="move-history glass-panel">
+                    <h3>Move History</h3>
+                    <div class="moves-list" id="moves-list">
+                        <div class="moves-placeholder">No moves yet</div>
+                    </div>
+                </div>
+                <div class="game-info glass-panel">
+                    <h3>Game Info</h3>
+                    <div class="info-row">
+                        <span class="info-label">Mode</span>
+                        <span class="info-value" id="info-mode">vs AI</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Moves</span>
+                        <span class="info-value" id="info-moves">0</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Status</span>
+                        <span class="info-value" id="info-status">In Progress</span>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Promotion Modal -->
+    <div class="modal-overlay" id="promotion-modal" style="display:none;">
+        <div class="modal glass-panel">
+            <h3>Promote Pawn</h3>
+            <div class="promotion-choices" id="promotion-choices"></div>
+        </div>
+    </div>
+
+    <script src="chess.js"></script>
+    <script src="ai.js"></script>
+    <script src="ui.js"></script>
+</body>
+</html>
